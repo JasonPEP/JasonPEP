@@ -18,8 +18,8 @@ I build things that scale 🚀
 With a full-stack mindset, I thrive on turning complex systems into clean, efficient, and maintainable code. My playground spans **Golang • Java • Python**, and I’m equally at home architecting microservices, building high-concurrency backend systems, or deploying end-to-end cloud infrastructure.
 
 ## 🔧 Tech Stack  
-- **Languages:** Golang, Java, Python  
-- **Backend & Systems:** Microservices, Distributed Systems, REST / gRPC APIs  
+- **Languages:** Golang, Java, Python, Solidity, Rust  
+- **Backend & Systems:** Microservices, Distributed Systems, MQs, REST / gRPC APIs  
 - **Infrastructure:** Kubernetes, Docker, Cloud (AWS / GCP / Azure)  
 - **Data & Storage:** SQL, NoSQL, Caching, Data Pipelines  
 - **DevOps & Automation:** CI/CD, GitOps, Monitoring / Observability  
