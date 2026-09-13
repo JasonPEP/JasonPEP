@@ -15,6 +15,7 @@ Here are some ideas to get you started:
 # Hi, I’m Jason 
 
 I build things that scale 🚀  
+
 With a full-stack mindset, I thrive on turning complex systems into clean, efficient, and maintainable code. My playground spans **Golang • Java • Python**, and I’m equally at home architecting microservices, building high-concurrency backend systems, or deploying end-to-end cloud infrastructure.
 
 ## 🔧 Tech Stack  
@@ -25,6 +26,7 @@ With a full-stack mindset, I thrive on turning complex systems into clean, effic
 - **DevOps & Automation:** CI/CD, GitOps, Monitoring / Observability  
 
 I approach engineering with a builder’s mindset—whether I’m designing system architecture, racing to optimise performance, or laying out the right infrastructure for tomorrow’s growth.  
+
 Always learning. Always building.  
 
 Thanks for stopping by!
