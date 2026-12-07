@@ -1,2 +1,3 @@
-# Workspace-local Maven repository (sandbox builds), not part of the project
-.m2repo/
+# Workspace-local build tools and Gradle home (sandbox builds), not part of the project
+.tools/
+.gradle-home/
