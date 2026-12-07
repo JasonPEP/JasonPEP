@@ -12,7 +12,8 @@ It exposes exactly one tool — `get_user_profile` — over the **STDIO** transp
 | Component | Version |
 |---|---|
 | Java | 17 |
-| Spring Boot (`spring-boot-starter-parent`) | 4.2.0 |
+| Spring Boot (Gradle plugin `org.springframework.boot`) | 4.2.0 |
+| Gradle (wrapper) | 8.14.8 |
 | Spring AI (`spring-ai-bom`) | 2.1.0 |
 | MCP Java SDK (transitive, `io.modelcontextprotocol.sdk:mcp`) | 2.2.0 |
 
@@ -35,29 +36,24 @@ src/main/java/com/jasonpep/userprofile/
 
 ## Build
 
-Requirements: JDK 17 and Maven 3.9.x. On this machine the system default `java` is 11,
-so always export `JAVA_HOME` first:
+Requirements: JDK 17. On this machine the system default `java` is 11, so always export
+`JAVA_HOME` first. The project ships a Gradle wrapper (Gradle 8.14.8), so no separate
+Gradle install is needed:
 
 ```sh
 export JAVA_HOME=/Users/jasonsu/Develop/env/jdk-17.0.11.jdk/Contents/Home
-mvn package
+./gradlew build
 ```
 
-If `mvn` is not on your PATH, use a local 3.9.x distribution, e.g. the one bundled with
-IntelliJ IDEA:
+If the default `~/.gradle` home is not writable (e.g. inside a sandbox), point Gradle at a
+workspace-local home:
 
 ```sh
-"/Applications/IntelliJ IDEA Ultimate.app/Contents/plugins/maven/lib/maven3/bin/mvn" package
+export GRADLE_USER_HOME=/path/to/workspace/.gradle-home
+./gradlew build
 ```
 
-If the default `~/.m2` repository is not writable (e.g. inside a sandbox), point Maven at a
-workspace-local repository:
-
-```sh
-mvn -Dmaven.repo.local=/path/to/workspace/.m2repo package
-```
-
-Result: executable jar at `target/user-profile-mcp-server-0.0.1-SNAPSHOT.jar`.
+Result: executable jar at `build/libs/user-profile-mcp-server-0.0.1-SNAPSHOT.jar`.
 
 ## Run
 
@@ -65,7 +61,7 @@ The server speaks MCP over STDIO — it is meant to be launched by an MCP client
 interactively. It reads JSON-RPC messages from stdin and writes responses to stdout:
 
 ```sh
-java -jar target/user-profile-mcp-server-0.0.1-SNAPSHOT.jar
+java -jar build/libs/user-profile-mcp-server-0.0.1-SNAPSHOT.jar
 ```
 
 Relevant configuration (`src/main/resources/application.properties`):
@@ -117,7 +113,7 @@ Add to `claude_desktop_config.json` (use absolute paths):
       "command": "/Users/jasonsu/Develop/env/jdk-17.0.11.jdk/Contents/Home/bin/java",
       "args": [
         "-jar",
-        "/absolute/path/to/user-profile-mcp-server/target/user-profile-mcp-server-0.0.1-SNAPSHOT.jar"
+        "/absolute/path/to/user-profile-mcp-server/build/libs/user-profile-mcp-server-0.0.1-SNAPSHOT.jar"
       ]
     }
   }
@@ -138,7 +134,7 @@ Launch the jar as a subprocess and speak JSON-RPC 2.0 over its stdin/stdout
   echo '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
   echo '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_user_profile","arguments":{"userId":"u-1001"}}}'
   sleep 8
-) | java -jar target/user-profile-mcp-server-0.0.1-SNAPSHOT.jar
+) | java -jar build/libs/user-profile-mcp-server-0.0.1-SNAPSHOT.jar
 ```
 
 Expect one JSON-RPC response per request on stdout (ids 1–3) and nothing else.
